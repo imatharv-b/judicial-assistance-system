@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Powered Legal Case Prioritization & Judicial Assistance System</title>
+  <meta name="description" content="An AI-powered decision-support system for judicial case prioritization, document analysis, and court management.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ LOGIN PAGE ============ -->
+  <div id="loginPage" class="page active">
+    <div class="login-bg">
+      <!-- Animated particles -->
+      <div class="login-particles">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="login-container glass-card">
+        <div class="login-header">
+          <div class="emblem-ring"><div class="emblem">⚖️</div></div>
+          <h1>Judicial Assistance System</h1>
+          <p class="login-subtitle">AI-Powered Legal Case Prioritization</p>
+          <div class="login-badge">Government of India — Department of Justice</div>
+        </div>
+        <form id="loginForm" autocomplete="off">
+          <div class="form-group">
+            <label for="loginUsername">Username / Judicial ID</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">👤</span>
+              <input type="text" id="loginUsername" placeholder="e.g. JUDGE-MH-2024" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrapper">
+              <span class="input-icon">🔐</span>
+              <input type="password" id="loginPassword" placeholder="Enter password" required>
+              <button type="button" class="toggle-password" id="togglePassword" aria-label="Show password">
+                <span class="eye-icon">👁️</span>
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="loginRole">Sign in as</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon">🏛️</span>
+              <select id="loginRole" required>
+                <option value="">— Select Role —</option>
+                <option value="judge">Judge</option>
+                <option value="clerk">Court Clerk</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-glow" id="loginBtn">
+            <span>Sign In</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <a href="#" class="forgot-link" onclick="alert('Please contact the IT Cell / System Administrator to reset your password.\nHelpdesk: 011-23388922')">Forgot Password?</a>
+        </form>
+        <div class="login-footer">
+          <p>NIC Certified • eCourts Integration • Version 3.2.1</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ APP SHELL (post-login) ============ -->
+  <div id="appShell" class="page">
+
+    <!-- TOP NAV -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-emblem">⚖️</span>
+        <div>
+          <h2 class="topbar-title">Judicial Assistance System</h2>
+          <span class="topbar-sub">AI-Powered Case Prioritization</span>
+        </div>
+      </div>
+      <div class="topbar-center">
+        <div class="live-indicator"><span class="live-dot"></span> AI Engine Active</div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-icon" id="settingsBtn" title="AI Settings">⚙️</button>
+        <button class="btn-icon" id="notifBtn" title="Notifications">
+          🔔 <span class="notif-badge" id="notifBadge">3</span>
+        </button>
+        <div class="user-pill" id="userPill">
+          <span id="userRoleLabel">Judge</span>
+          <span class="avatar" id="userAvatar">J</span>
+        </div>
+        <button class="btn btn-outline-sm" id="logoutBtn">Sign Out</button>
+      </div>
+    </header>
+
+    <!-- NOTIFICATIONS PANEL -->
+    <div class="notif-overlay" id="notifOverlay"></div>
+    <aside class="notif-panel" id="notifPanel">
+      <div class="notif-panel-header">
+        <h3>🔔 Notifications</h3>
+        <button class="btn-icon" id="closeNotif">✕</button>
+      </div>
+      <ul class="notif-list" id="notifList"></ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- ====== CLERK DASHBOARD ====== -->
+      <section id="clerkDashboard" class="dashboard hidden">
+        <div class="page-header">
+          <h1>Court Clerk — Case Registration</h1>
+          <p>Submit new cases and initiate AI-powered analysis</p>
+        </div>
+        <div class="clerk-grid">
+          <!-- LEFT: Form -->
+          <div class="card glass-subtle">
+            <h3 class="card-title">📋 Case Registration Form</h3>
+            <form id="caseForm">
+              <div class="form-group">
+                <label for="filingDate">Filing Date</label>
+                <input type="date" id="filingDate" required>
+              </div>
+              <div class="form-group">
+                <label for="caseType">Case Type</label>
+                <select id="caseType" required>
+                  <option value="">— Select —</option>
+                  <option value="Criminal">Criminal</option>
+                  <option value="Civil">Civil</option>
+                  <option value="Corporate">Corporate</option>
+                  <option value="Family">Family</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="petitioner">Petitioner Name</label>
+                  <input type="text" id="petitioner" placeholder="Enter name" required>
+                </div>
+                <div class="form-group">
+                  <label for="respondent">Respondent Name</label>
+                  <input type="text" id="respondent" placeholder="Enter name" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="statutes">Legal Statutes</label>
+                <input type="text" id="statutes" placeholder="e.g. IPC 302, CrPC 439, POCSO Act" required>
+                <small class="form-hint">Separate multiple statutes with commas</small>
+              </div>
+            </form>
+          </div>
+          <!-- RIGHT: Upload -->
+          <div class="card glass-subtle">
+            <h3 class="card-title">📎 Document Upload</h3>
+            <div class="drop-zone" id="dropZone">
+              <div class="drop-zone-content">
+                <span class="drop-icon">📄</span>
+                <p>Drag & drop PDF / DOCX files here</p>
+                <span class="drop-or">or</span>
+                <label for="fileInput" class="btn btn-outline">Browse Files</label>
+                <input type="file" id="fileInput" accept=".pdf,.docx" hidden>
+              </div>
+            </div>
+            <div class="upload-file-info hidden" id="uploadFileInfo">
+              <div class="file-chip">
+                <span class="file-icon">📄</span>
+                <span id="fileName">document.pdf</span>
+                <button class="remove-file" id="removeFile">✕</button>
+              </div>
+              <div class="progress-bar-wrapper">
+                <div class="progress-bar" id="uploadProgress"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="submit-row">
+          <button class="btn btn-primary btn-lg btn-glow" id="submitCaseBtn" type="button">
+            🚀 Submit Case & Initiate AI Analysis
+          </button>
+        </div>
+
+        <!-- AI PROCESSING MODAL -->
+        <div class="modal-overlay hidden" id="aiModal">
+          <div class="modal glass-card">
+            <!-- Step 1: Processing -->
+            <div id="aiStep1">
+              <div class="ai-loader">
+                <div class="ai-brain-anim">
+                  <div class="brain-ring ring1"></div>
+                  <div class="brain-ring ring2"></div>
+                  <div class="brain-ring ring3"></div>
+                  <div class="brain-core">🧠</div>
+                </div>
+                <h2>AI Processing Case…</h2>
+                <p class="ai-sub">Analyzing documents, extracting entities, scoring priority</p>
+                <div class="ai-progress-bar-wrap">
+                  <div class="ai-progress-bar" id="aiProgressBar"></div>
+                </div>
+                <div class="ai-progress-steps">
+                  <div class="ai-step active" id="aiS1">📄 Extracting Text</div>
+                  <div class="ai-step" id="aiS2">🔍 Identifying Keywords</div>
+                  <div class="ai-step" id="aiS3">📝 Generating Summary</div>
+                  <div class="ai-step" id="aiS4">📊 Computing Priority</div>
+                  <div class="ai-step" id="aiS5">🔗 Finding Precedents</div>
+                </div>
+              </div>
+            </div>
+            <!-- Step 2: Results -->
+            <div id="aiStep2" class="hidden">
+              <h2 class="modal-title">✅ AI Analysis Complete</h2>
+              <div class="ai-confidence-row">
+                <div class="confidence-meter">
+                  <svg viewBox="0 0 120 120" class="confidence-svg">
+                    <circle cx="60" cy="60" r="50" class="conf-bg"></circle>
+                    <circle cx="60" cy="60" r="50" class="conf-fg" id="aiConfArc"></circle>
+                    <text x="60" y="58" class="conf-value" id="aiConfValue">87%</text>
+                    <text x="60" y="74" class="conf-label">Confidence</text>
+                  </svg>
+                </div>
+                <div class="ai-confidence-info">
+                  <h4>AI Confidence Score</h4>
+                  <p>The AI model has analyzed the document with <strong id="aiConfText">high</strong> confidence. This score reflects the model's certainty in its classification and priority assignment.</p>
+                </div>
+              </div>
+              <div class="ai-result-grid">
+                <div class="ai-result-card">
+                  <h4>📌 Extracted Keywords</h4>
+                  <div id="aiKeywords" class="tag-list"></div>
+                </div>
+                <div class="ai-result-card">
+                  <h4>📝 AI Summary</h4>
+                  <p id="aiSummary"></p>
+                </div>
+                <div class="ai-result-card">
+                  <h4>🚨 Urgency Tags</h4>
+                  <div id="aiTags" class="tag-list"></div>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-glow" id="aiDoneBtn">Done — Return to Dashboard</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== JUDGE DASHBOARD ====== -->
+      <section id="judgeDashboard" class="dashboard hidden">
+        <div class="judge-layout">
+          <!-- SIDEBAR -->
+          <aside class="judge-sidebar glass-subtle">
+            <h3 class="sidebar-title">📂 Cases by Priority</h3>
+            <input type="text" class="sidebar-search" id="caseSearch" placeholder="Search cases…">
+            <ul class="case-list" id="caseList"></ul>
+          </aside>
+          <!-- MAIN -->
+          <div class="judge-main" id="judgeMain">
+            <div class="judge-placeholder" id="judgePlaceholder">
+              <div class="placeholder-pulse">
+                <span class="placeholder-icon">📁</span>
+              </div>
+              <h2>Select a case from the sidebar</h2>
+              <p>Click on any case to view AI analysis and details</p>
+            </div>
+            <div class="judge-detail hidden" id="judgeDetail">
+              <div class="detail-header">
+                <div>
+                  <h2 id="detailTitle">Case Title</h2>
+                  <span class="case-meta" id="detailMeta">CAS-0001 • Criminal • 2026-04-01</span>
+                </div>
+                <span class="urgency-badge" id="detailBadge">Urgent</span>
+              </div>
+
+              <!-- Floating insight cards row -->
+              <div class="insight-cards-row">
+                <div class="insight-card glass-subtle">
+                  <div class="insight-icon">🤖</div>
+                  <div class="insight-label">AI Confidence</div>
+                  <div class="insight-value" id="detailConfidence">87%</div>
+                </div>
+                <div class="insight-card glass-subtle" id="priorityInsightCard">
+                  <div class="insight-icon">📊</div>
+                  <div class="insight-label">Priority Score</div>
+                  <div class="insight-value" id="detailScoreInsight">92</div>
+                  <!-- Tooltip on hover -->
+                  <div class="score-breakdown-tooltip" id="scoreBreakdown">
+                    <div class="tooltip-title">Score Breakdown</div>
+                    <div class="tooltip-row"><span>ML Model Score</span><strong id="mlScore">68</strong></div>
+                    <div class="tooltip-row"><span>Rule-Based Score</span><strong id="ruleScore">24</strong></div>
+                    <div class="tooltip-row total"><span>Total</span><strong id="totalScore">92</strong></div>
+                  </div>
+                </div>
+                <div class="insight-card glass-subtle">
+                  <div class="insight-icon">📅</div>
+                  <div class="insight-label">Next Hearing</div>
+                  <div class="insight-value" id="detailNextHearing">—</div>
+                </div>
+                <div class="insight-card glass-subtle">
+                  <div class="insight-icon">⏳</div>
+                  <div class="insight-label">Est. Resolution</div>
+                  <div class="insight-value" id="detailResolution">—</div>
+                </div>
+              </div>
+
+              <div class="detail-sections">
+                <!-- AI Summary with highlighted keywords -->
+                <div class="card detail-card glass-subtle">
+                  <h4>📝 AI Summary</h4>
+                  <p id="detailSummary"></p>
+                </div>
+                <!-- Why Priority Explanation -->
+                <div class="card detail-card glass-subtle priority-explain-card">
+                  <h4>💡 Why This Priority?</h4>
+                  <div id="detailWhyPriority" class="why-priority-content"></div>
+                </div>
+                <!-- Priority Score Gauge -->
+                <div class="card detail-card glass-subtle">
+                  <h4>📊 Priority Score</h4>
+                  <div class="priority-gauge">
+                    <div class="gauge-bar">
+                      <div class="gauge-fill" id="detailGaugeFill"></div>
+                    </div>
+                    <span class="gauge-value" id="detailGaugeValue">85 / 100</span>
+                  </div>
+                  <div class="score-components">
+                    <div class="score-comp">
+                      <span class="comp-label">ML Score</span>
+                      <div class="comp-bar"><div class="comp-fill comp-ml" id="compMlFill"></div></div>
+                      <span class="comp-val" id="compMlVal">68</span>
+                    </div>
+                    <div class="score-comp">
+                      <span class="comp-label">Rule Score</span>
+                      <div class="comp-bar"><div class="comp-fill comp-rule" id="compRuleFill"></div></div>
+                      <span class="comp-val" id="compRuleVal">24</span>
+                    </div>
+                  </div>
+                </div>
+                <!-- Extracted Keywords -->
+                <div class="card detail-card glass-subtle">
+                  <h4>📌 Extracted Keywords</h4>
+                  <div id="detailKeywords" class="tag-list"></div>
+                </div>
+                <!-- Rule-Based Flags -->
+                <div class="card detail-card glass-subtle">
+                  <h4>🚩 Rule-Based Flags</h4>
+                  <div id="detailFlags" class="tag-list"></div>
+                </div>
+                <!-- Precedents (clickable) -->
+                <div class="card detail-card glass-subtle">
+                  <h4>📚 Recommended Precedents <span class="click-hint">(click to view)</span></h4>
+                  <table class="precedent-table">
+                    <thead><tr><th>Case</th><th>Year</th><th>Relevance</th><th></th></tr></thead>
+                    <tbody id="detailPrecedents"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="detail-actions">
+                <button class="btn btn-success btn-glow" id="confirmPriorityBtn">✅ Confirm Priority</button>
+                <button class="btn btn-outline" id="overrideBtn">✏️ Manual Override</button>
+              </div>
+
+              <!-- Override Panel -->
+              <div class="override-panel hidden" id="overridePanel">
+                <h4>Manual Priority Override</h4>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="overrideScore">New Priority Score (0–100)</label>
+                    <input type="number" id="overrideScore" min="0" max="100" placeholder="Enter score">
+                  </div>
+                  <div class="form-group">
+                    <label for="overrideReason">Reason for Override</label>
+                    <input type="text" id="overrideReason" placeholder="Enter reason">
+                  </div>
+                </div>
+                <button class="btn btn-primary" id="submitOverride">Submit Override</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== PRECEDENT DETAIL MODAL ====== -->
+      <div class="modal-overlay hidden" id="precedentModal">
+        <div class="modal glass-card precedent-modal">
+          <div class="modal-close-btn" id="closePrecedentModal">✕</div>
+          <h2 class="modal-title" id="precModalTitle">Precedent Details</h2>
+          <div class="prec-detail-grid">
+            <div class="prec-meta-row">
+              <div class="prec-meta-item"><span class="prec-meta-label">Court</span><span class="prec-meta-value" id="precCourt">Supreme Court of India</span></div>
+              <div class="prec-meta-item"><span class="prec-meta-label">Year</span><span class="prec-meta-value" id="precYear">2012</span></div>
+              <div class="prec-meta-item"><span class="prec-meta-label">Relevance</span><span class="prec-meta-value highlight" id="precRelevance">94%</span></div>
+            </div>
+            <div class="prec-section">
+              <h4>📋 Case Summary</h4>
+              <p id="precSummary"></p>
+            </div>
+            <div class="prec-section">
+              <h4>⚖️ Key Holding</h4>
+              <p id="precHolding"></p>
+            </div>
+            <div class="prec-section">
+              <h4>🔗 Relevance to Current Case</h4>
+              <p id="precRelevanceText"></p>
+            </div>
+            <div class="prec-comparison">
+              <h4>📊 Comparison</h4>
+              <table class="comparison-table">
+                <thead><tr><th>Aspect</th><th>Current Case</th><th>Precedent</th></tr></thead>
+                <tbody id="precComparisonBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== ADMIN DASHBOARD ====== -->
+      <section id="adminDashboard" class="dashboard hidden">
+        <div class="page-header">
+          <h1>Admin Dashboard</h1>
+          <p>System overview, analytics, and AI performance</p>
+        </div>
+        <!-- Stat Cards -->
+        <div class="stat-grid">
+          <div class="stat-card glass-subtle">
+            <div class="stat-icon blue">📁</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statTotal">0</span>
+              <span class="stat-label">Total Cases</span>
+            </div>
+          </div>
+          <div class="stat-card glass-subtle">
+            <div class="stat-icon red">🔴</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statUrgent">0</span>
+              <span class="stat-label">Urgent</span>
+            </div>
+          </div>
+          <div class="stat-card glass-subtle">
+            <div class="stat-icon yellow">🟡</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statMedium">0</span>
+              <span class="stat-label">Medium</span>
+            </div>
+          </div>
+          <div class="stat-card glass-subtle">
+            <div class="stat-icon green">🟢</div>
+            <div class="stat-info">
+              <span class="stat-value" id="statNormal">0</span>
+              <span class="stat-label">Normal</span>
+            </div>
+          </div>
+        </div>
+        <!-- Charts Row 1 -->
+        <div class="chart-grid">
+          <div class="card chart-card glass-subtle">
+            <h3 class="card-title">Cases by Priority</h3>
+            <canvas id="barChart" height="260"></canvas>
+          </div>
+          <div class="card chart-card glass-subtle">
+            <h3 class="card-title">Case Type Distribution</h3>
+            <canvas id="pieChart" height="260"></canvas>
+          </div>
+        </div>
+        <!-- Charts Row 2: New Analytics -->
+        <div class="chart-grid">
+          <div class="card chart-card glass-subtle">
+            <h3 class="card-title">📈 Case Backlog Trend (30 Days)</h3>
+            <canvas id="backlogChart" height="260"></canvas>
+          </div>
+          <div class="card chart-card glass-subtle">
+            <h3 class="card-title">📊 Daily vs Weekly Case Inflow</h3>
+            <canvas id="inflowChart" height="260"></canvas>
+          </div>
+        </div>
+        <!-- Heatmap + Timeline -->
+        <div class="chart-grid">
+          <div class="card chart-card glass-subtle">
+            <h3 class="card-title">🔥 Urgent Case Heatmap (by Day & Hour)</h3>
+            <canvas id="heatmapChart" height="280"></canvas>
+          </div>
+          <div class="card chart-card glass-subtle">
+            <h3 class="card-title">🕒 Case Progression Timeline</h3>
+            <div class="timeline-container" id="timelineContainer"></div>
+          </div>
+        </div>
+        <!-- AI Accuracy & Activity -->
+        <div class="admin-bottom-grid">
+          <div class="card glass-subtle">
+            <h3 class="card-title">🤖 AI Accuracy Indicator</h3>
+            <div class="accuracy-gauge">
+              <svg viewBox="0 0 120 120" class="accuracy-svg">
+                <circle cx="60" cy="60" r="50" class="gauge-bg"></circle>
+                <circle cx="60" cy="60" r="50" class="gauge-fg" id="accuracyArc"></circle>
+                <text x="60" y="65" class="gauge-text" id="accuracyText">92%</text>
+              </svg>
+              <p class="accuracy-label">Based on judge confirmations vs overrides</p>
+            </div>
+          </div>
+          <div class="card glass-subtle">
+            <h3 class="card-title">🕒 Recent Activities</h3>
+            <ul class="activity-list" id="activityList"></ul>
+          </div>
+          <div class="card glass-subtle">
+            <h3 class="card-title">📈 System Usage</h3>
+            <div class="usage-stats">
+              <div class="usage-row"><span>Cases processed today</span><strong id="usageToday">12</strong></div>
+              <div class="usage-row"><span>Avg. AI processing time</span><strong>2.3s</strong></div>
+              <div class="usage-row"><span>Active judges</span><strong>4</strong></div>
+              <div class="usage-row"><span>Active clerks</span><strong>6</strong></div>
+              <div class="usage-row"><span>System uptime</span><strong>99.97%</strong></div>
+              <div class="usage-row"><span>AI Model Version</span><strong>v2.4.1</strong></div>
+              <div class="usage-row"><span>Training Data</span><strong>48,200 cases</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ====== API KEY SETTINGS MODAL ====== -->
+  <div class="modal-overlay hidden" id="settingsModal">
+    <div class="modal glass-card" style="width:520px">
+      <h2 class="modal-title">⚙️ AI Engine Settings</h2>
+      <p style="font-size:.88rem;color:#4A5568;margin-bottom:1.2rem;">Connect your Groq API key to enable real AI-powered analysis using Llama 3.3 70B.</p>
+      <div class="form-group">
+        <label for="groqApiKey">Groq API Key</label>
+        <div class="password-wrapper">
+          <span class="input-icon">🔑</span>
+          <input type="password" id="groqApiKey" placeholder="gsk_..." style="padding-left:2.4rem;padding-right:2.6rem">
+          <button type="button" class="toggle-password" id="toggleApiKey" aria-label="Show key"><span class="eye-icon">👁️</span></button>
+        </div>
+        <small class="form-hint">Get your free key at <a href="https://console.groq.com" target="_blank">console.groq.com</a> → API Keys → Create</small>
+      </div>
+      <div class="form-group">
+        <label for="groqModel">AI Model</label>
+        <select id="groqModel">
+          <option value="llama-3.3-70b-versatile" selected>Llama 3.3 70B (Recommended)</option>
+          <option value="llama-3.1-8b-instant">Llama 3.1 8B (Faster)</option>
+          <option value="mixtral-8x7b-32768">Mixtral 8x7B</option>
+          <option value="gemma2-9b-it">Gemma 2 9B</option>
+        </select>
+      </div>
+      <div class="ai-status-row" id="aiStatusRow">
+        <span class="ai-status-dot" id="aiStatusDot"></span>
+        <span id="aiStatusText">No API key configured — using rule-based fallback</span>
+      </div>
+      <div style="display:flex;gap:.8rem;margin-top:1.2rem">
+        <button class="btn btn-primary btn-glow" id="saveApiKey">💾 Save & Test Connection</button>
+        <button class="btn btn-outline" id="closeSettings">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
